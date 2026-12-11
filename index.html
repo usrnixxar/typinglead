@@ -148,56 +148,39 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @media(max-width:820px){.rank-badge{width:clamp(92px,23vw,132px)}}
 @media(prefers-reduced-motion:reduce){.rank-badge{transition:none}.rank:hover .rank-badge,.rank[aria-pressed=true] .rank-badge{transform:none}}
 
-/* Scroll-linked keyboard sequence: source filenames 000–119. */
-.keyboard-track{position:relative;--pin-top:92px}
-.keyboard-track .hero-grid{min-height:0}
-.keyboard-anchor{display:none}
-.keyboard-stage{margin:0;min-width:0;align-self:center;background:var(--navy-darker);border:1px solid var(--yellow);border-radius:var(--radius-md);overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.28);padding:15px;display:grid;gap:12px}
-.keyboard-top,.keyboard-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--font-heading);font-size:.78rem;font-weight:500;letter-spacing:1px;color:rgba(255,255,255,.85);text-transform:uppercase}
-.keyboard-top span:first-child{color:var(--yellow)}
-.keyboard-media{position:relative;aspect-ratio:16/9;background:#fff;border-radius:var(--radius-sm);overflow:hidden}
-.keyboard-media img{display:block;width:100%;height:100%;object-fit:contain}
-.keyboard-fallback{position:absolute;inset:0;display:grid;place-items:center;color:var(--navy-deep);font-size:.9rem;padding:16px;text-align:center}
-.keyboard-caption{font-family:var(--font-body);letter-spacing:0;text-transform:none;font-size:.8rem}
-.keyboard-progress{height:4px;background:rgba(255,255,255,.2);border-radius:8px;overflow:hidden}
-.keyboard-progress span{display:block;width:100%;height:100%;background:var(--yellow);transform:scaleX(0);transform-origin:left center;will-change:transform}
-.keyboard-track.is-scroll-linked::after{content:"";display:block;height:clamp(540px,105vh,1100px);pointer-events:none}
-.keyboard-track.is-scroll-linked .hero-grid{position:sticky;top:var(--pin-top);z-index:1}
+/* Full-page keyboard sequence, behind the existing content. No pinned hero or additional scroll height. */
+body{position:relative;isolation:isolate;background:var(--navy-darker)}
+.page-keyboard-background{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--navy-darker)}
+.page-keyboard-background img,.page-keyboard-background canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.page-keyboard-background canvas[hidden]{display:none!important}
+main.wrap{position:relative;background:transparent}
+.hero{background:linear-gradient(135deg,rgba(11,30,48,.84),rgba(23,63,99,.65) 60%,rgba(11,30,48,.83))}
+.section{background:rgba(255,255,255,.86)}
+#ranks{background:rgba(243,246,249,.86)}
+#faq{background:rgba(238,240,250,.86)}
+.footer{position:relative;color:#fff;background:rgba(16,44,70,.87);border-color:rgba(255,255,255,.25);padding:25px 18px;border-radius:var(--radius-sm)}
 @media(max-width:820px){
- .keyboard-track{--pin-top:82px}
- .keyboard-track .hero-grid{display:contents}
- .keyboard-anchor{display:block;height:0;margin-top:22px}
- .keyboard-track.is-scroll-linked .keyboard-stage{position:sticky;top:var(--pin-top);z-index:1}
- .keyboard-track.is-scroll-linked::after{height:clamp(380px,80vh,720px)}
- .keyboard-stage{padding:11px;gap:8px}
- .keyboard-top,.keyboard-caption{font-size:.72rem}
-}
-@media(max-height:500px){
- .keyboard-track{--pin-top:76px}
- .keyboard-track.is-scroll-linked .hero-grid{position:static}
- .keyboard-track.is-scroll-linked .keyboard-stage{position:sticky;top:var(--pin-top)}
- .keyboard-track .hero-grid{display:contents}
- .keyboard-anchor{display:block;height:0;margin-top:18px}
- .keyboard-media{max-height:42vh}
-}
-@media(prefers-reduced-motion:reduce){
- .keyboard-track.is-scroll-linked::after{display:none}
- .keyboard-track.is-scroll-linked .hero-grid,.keyboard-track.is-scroll-linked .keyboard-stage{position:static}
+ .hero{background:linear-gradient(135deg,rgba(11,30,48,.88),rgba(23,63,99,.70) 60%,rgba(11,30,48,.86))}
+ .section{background:rgba(255,255,255,.90)}
+ #ranks{background:rgba(243,246,249,.90)}
+ #faq{background:rgba(238,240,250,.90)}
+ .page-keyboard-background img,.page-keyboard-background canvas{object-position:center}
 }
 
 </style></head>
 <body>
+<div class="page-keyboard-background" aria-hidden="true"><img id="page-keyboard-poster" src="assets/keyboard/keaybord000.jpg" alt="" decoding="async" fetchpriority="low"><canvas id="page-keyboard-canvas" hidden></canvas></div>
 <header class="header"><nav class="wrap nav" aria-label="Main navigation"><a href="#" class="brand"><span class="mark" aria-hidden="true">T</span><span>TypingLead<small>BY SKILLENCE ACADEMY</small></span></a><div class="links"><a href="#ranks">Skill ranks</a><a href="#how">How it works</a><a href="#faq">FAQ</a></div><button type="button" class="btn small open-register">Register now →</button></nav></header>
 <main class="wrap">
 <section class="hero" aria-label="Contest introduction">
-<div class="keyboard-track" id="keyboard-track"><div class="hero-grid" id="keyboard-hero-grid">
+<div class="hero-grid">
 <div id="slide-content" aria-live="polite">
 <div class="slide-copy active"><span class="tag">The 1v1 typing challenge</span><h1>Fast fingers.<em>Big ambition.</em></h1><p>Go head-to-head, put your typing skills to the test and discover what you are capable of. Your next challenge starts here.</p><div class="hero-actions"><button class="btn open-register">Enter the arena →</button><a class="btn alt" href="#how">How it works</a></div></div>
 <div class="slide-copy" hidden><span class="tag">Find your starting point</span><h1>Every word.<em>Every second.</em></h1><p>Know your current typing speed, build accuracy and challenge yourself to reach the next skill tier.</p><div class="hero-actions"><button class="btn open-register">Register now →</button><a class="btn alt" href="#ranks">Explore ranks</a></div></div>
 <div class="slide-copy" hidden><span class="tag">Skill meets competition</span><h1>One opponent.<em>One challenge.</em></h1><p>Start with your personal details, enter your WPM and complete your entry through secure hosted checkout.</p><div class="hero-actions"><button class="btn open-register">Apply to compete →</button><a class="btn alt" href="#faq">Read FAQ</a></div></div>
 </div>
-<div class="keyboard-anchor" aria-hidden="true"></div><figure class="keyboard-stage" id="keyboard-stage" aria-label="Mechanical keyboard scroll animation"><div class="keyboard-top"><span>THE TYPING ARENA</span><span>01 / KEYBOARD</span></div><div class="keyboard-media"><img id="keyboard-frame" src="assets/keyboard/keaybord000.jpg" width="1920" height="1080" alt="Mechanical keyboard in a detailed exploded-view animation" decoding="async" fetchpriority="high"><div class="keyboard-fallback" hidden>Mechanical keyboard preview unavailable.</div></div><figcaption class="keyboard-caption"><span id="keyboard-hint">Scroll to explore the keyboard</span><span id="keyboard-percent" aria-hidden="true">0%</span></figcaption><div class="keyboard-progress" aria-hidden="true"><span id="keyboard-progress-fill"></span></div></figure>
-</div></div>
+<div class="visual" aria-label="Illustration of a typing duel, sample speeds only"><div class="visual-top"><span>Illustrative match</span><span>Typing arena / 01</span></div><div class="arena-title">1<span>V</span>1</div><div class="players"><div class="player"><small>PLAYER 01</small><strong>48 <small>WPM</small></strong><div class="bar"></div><small>Sample speed</small></div><div class="vs">VS</div><div class="player"><small>PLAYER 02</small><strong>42 <small>WPM</small></strong><div class="bar"></div><small>Sample speed</small></div></div><div class="keys" aria-hidden="true"><span class="key">A</span><span class="key">S</span><span class="key on">D</span><span class="key">F</span><span class="key">J</span></div><p class="visual-note">Practice. Improve. Compete.</p></div>
+</div>
 <div class="slide-controls" aria-label="Hero slide controls"><button aria-label="Slide 1" aria-current="true" data-slide="0">01</button><button aria-label="Slide 2" aria-current="false" data-slide="1">02</button><button aria-label="Slide 3" aria-current="false" data-slide="2">03</button><span class="count" id="slide-count">01 / 03</span></div>
 <div class="strip"><div class="stat"><strong>1 vs 1</strong><small>Contest format</small></div><div class="stat"><strong>4 tiers</strong><small>Skill progression</small></div><div class="stat"><strong>3 steps</strong><small>Easy registration</small></div></div>
 </section>
@@ -264,38 +247,26 @@ getConfig();
 <script>
 (() => {
 'use strict';
-const track=document.getElementById('keyboard-track'),stage=document.getElementById('keyboard-stage'),grid=document.getElementById('keyboard-hero-grid'),view=document.getElementById('keyboard-frame'),hint=document.getElementById('keyboard-hint'),fill=document.getElementById('keyboard-progress-fill'),percent=document.getElementById('keyboard-percent'),anchor=track.querySelector('.keyboard-anchor'),fallback=stage.querySelector('.keyboard-fallback');
-const count=120,last=count-1,source=i=>'assets/keyboard/keaybord'+String(i).padStart(3,'0')+'.jpg';
-const reduced=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(max-width:820px), (max-height:500px)');
-const dataSaver=Boolean(navigator.connection?.saveData||/^(slow-2g|2g)$/.test(navigator.connection?.effectiveType||''));
-const cache=new Map(),pending=new Map(),failed=new Set();let target=0,shown=0,scheduled=false,direction=1,active=false;
-const maxCache=12,parallel=dataSaver?1:3;
-function remember(i,img){cache.delete(i);cache.set(i,img);while(cache.size>maxCache){const key=[...cache.keys()].find(k=>k!==shown&&k!==target);if(key===undefined)break;cache.delete(key)}}
-function show(i){const img=cache.get(i);if(!img)return;remember(i,img);if(shown!==i||view.getAttribute('src')!==source(i)){view.src=source(i);shown=i}view.hidden=false;fallback.hidden=true}
-function draw(){if(cache.has(target)){show(target);return}let best=shown,dist=Math.abs(shown-target);for(const n of cache.keys()){const d=Math.abs(n-target);if(d<dist||!cache.has(best)){best=n;dist=d}}if(cache.has(best))show(best)}
-function load(i,urgent){if(i<0||i>last||cache.has(i)||pending.has(i)||failed.has(i)||pending.size>=parallel)return;
- const img=new Image();img.decoding='async';if('fetchPriority' in img)img.fetchPriority=urgent?'high':'low';pending.set(i,img);
- img.onload=()=>{pending.delete(i);remember(i,img);if(active&&!reduced.matches){draw();pump()}};
- img.onerror=()=>{pending.delete(i);failed.add(i);if(active&&!reduced.matches)pump()};img.src=source(i);
-}
-function pump(){if(!active||reduced.matches)return;load(target,true);if(dataSaver)return;for(const offset of [direction,-direction,direction*2,-direction*2]){if(pending.size>=parallel)break;load(target+offset,false)}}
-function update(){scheduled=false;if(reduced.matches)return;
- const bounds=track.getBoundingClientRect(),pin=small.matches?stage:grid,top=parseFloat(getComputedStyle(track).getPropertyValue('--pin-top'))||92;
- active=bounds.bottom>0&&bounds.top<innerHeight+150;
- if(!active)return;
- const start=(small.matches?anchor.getBoundingClientRect().top:bounds.top);
- const distance=Math.max(1,bounds.bottom-start-pin.getBoundingClientRect().height);
- const progress=Math.max(0,Math.min(1,(top-start)/distance));
- const raw=Math.round(progress*last),next=dataSaver&&raw!==last?Math.round(raw/6)*6:raw;
- const desired=Math.max(0,Math.min(last,next));if(desired!==target){direction=desired>target?1:-1;target=desired}
- fill.style.transform='scaleX('+progress+')';percent.textContent=Math.round(progress*100)+'%';draw();pump();
-}
-function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
-function configure(){const enabled=!reduced.matches;track.classList.toggle('is-scroll-linked',enabled);hint.textContent=enabled?'Scroll to explore the keyboard':'Mechanical keyboard preview';percent.hidden=!enabled;stage.querySelector('.keyboard-progress').hidden=!enabled;if(enabled){schedule()}else{target=0;active=false;view.src=source(0);shown=0;fill.style.transform='scaleX(0)'}}
-view.addEventListener('load',()=>{view.hidden=false;fallback.hidden=true});
-view.addEventListener('error',()=>{if(!cache.size){view.hidden=true;fallback.hidden=false}});
-if(view.complete&&view.naturalWidth){const first=new Image();first.onload=()=>{remember(0,first);if(active)draw()};first.src=source(0)}else{view.addEventListener('load',()=>{if(view.getAttribute('src')===source(0)&&!cache.has(0)&&!pending.has(0))load(0,true)},{once:true})}
-addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});if(reduced.addEventListener)reduced.addEventListener('change',configure);else reduced.addListener(configure);
+const poster=document.getElementById('page-keyboard-poster'),canvas=document.getElementById('page-keyboard-canvas');
+const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)return;
+const last=119,src=i=>'assets/keyboard/keaybord'+String(i).padStart(3,'0')+'.jpg';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const constrained=Boolean(navigator.connection?.saveData||/^(slow-2g|2g)$/.test(navigator.connection?.effectiveType||''));
+const cache=new Map(),pending=new Map(),failed=new Set();const limit=8,parallel=constrained?1:3;
+let target=0,shown=-1,direction=1,scheduled=false,enabled=false;
+const frameAt=p=>Math.min(last,Math.max(0,Math.round(p*last)));
+function remember(i,img){cache.delete(i);cache.set(i,img);while(cache.size>limit){const k=[...cache.keys()].find(k=>k!==target&&k!==shown);if(k===undefined)break;cache.delete(k)}}
+function paint(i){const img=cache.get(i);if(!img||!img.naturalWidth||!enabled)return;if(shown===i&&!canvas.hidden)return;const max=innerWidth<=820?1280:1920,scale=Math.min(1,max/img.naturalWidth);const w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale));if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;ctx.drawImage(img,0,0,w,h);shown=i;canvas.hidden=false;remember(i,img)}
+function draw(){if(cache.has(target)){paint(target);return}let best=null,dist=Infinity;for(const i of cache.keys()){const d=Math.abs(i-target);if(d<dist){best=i;dist=d}}if(best!==null&&(shown<0||dist<Math.abs(shown-target)))paint(best)}
+function load(i,urgent){if(!enabled||i<0||i>last||cache.has(i)||pending.has(i)||failed.has(i)||pending.size>=parallel)return;const img=new Image();img.decoding='async';if('fetchPriority' in img)img.fetchPriority=urgent?'auto':'low';pending.set(i,img);img.onload=()=>{pending.delete(i);remember(i,img);if(enabled){draw();pump()}};img.onerror=()=>{pending.delete(i);failed.add(i);if(enabled)pump()};img.src=src(i)}
+function pump(){if(!enabled)return;load(target,true);for(const offset of (constrained?[]:[direction,-direction,direction*2,-direction*2])){if(pending.size>=parallel)break;load(target+offset,false)}}
+function update(){scheduled=false;if(!enabled)return;const doc=document.scrollingElement||document.documentElement,max=Math.max(0,doc.scrollHeight-doc.clientHeight);const p=max?Math.min(1,Math.max(0,doc.scrollTop/max)):0;const next=frameAt(p);const desired=constrained&&next!==last?Math.min(last,Math.round(next/6)*6):next;if(desired!==target){direction=desired>target?1:-1;target=desired}draw();pump()}
+function schedule(){if(enabled&&!scheduled){scheduled=true;requestAnimationFrame(update)}}
+function configure(){enabled=!reduced.matches;if(!enabled){canvas.hidden=true;shown=-1;return}if(poster.complete&&poster.naturalWidth)remember(0,poster);schedule()}
+poster.addEventListener('load',()=>{if(poster.naturalWidth){remember(0,poster);schedule()}});
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>{shown=-1;schedule()},{passive:true});
+if(reduced.addEventListener)reduced.addEventListener('change',configure);else reduced.addListener(configure);
+if(document.fonts?.ready)document.fonts.ready.then(schedule);
 document.querySelectorAll('[data-slide]').forEach(b=>b.addEventListener('click',schedule));
 configure();
 })();
