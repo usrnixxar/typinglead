@@ -157,10 +157,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .hero>.hero-grid,.hero>.slide-controls,.hero>.strip{position:relative;z-index:1}
 @media(max-width:820px){.hero-keyboard-background::after{background:linear-gradient(135deg,rgba(11,30,48,.88),rgba(23,63,99,.70) 60%,rgba(11,30,48,.86))}}
 
+
+/* Native scroll pin: only the existing hero stays in place during the frame sequence. */
+.hero-scroll-track{position:relative;--hero-pin-top:80px;--hero-travel:1200px;--hero-viewport:calc(100vh - 80px)}
+.hero-scroll-track.is-pinned::after{content:"";display:block;height:var(--hero-travel);pointer-events:none}
+.hero-scroll-track.is-pinned>.hero{position:sticky;top:var(--hero-pin-top);min-height:var(--hero-viewport)}
+@media(prefers-reduced-motion:reduce){.hero-scroll-track.is-pinned::after{display:none}.hero-scroll-track.is-pinned>.hero{position:relative;top:auto;min-height:0}}
+
 </style></head>
 <body>
 <header class="header"><nav class="wrap nav" aria-label="Main navigation"><a href="#" class="brand"><span class="mark" aria-hidden="true">T</span><span>TypingLead<small>BY SKILLENCE ACADEMY</small></span></a><div class="links"><a href="#ranks">Skill ranks</a><a href="#how">How it works</a><a href="#faq">FAQ</a></div><button type="button" class="btn small open-register">Register now →</button></nav></header>
 <main class="wrap">
+<div class="hero-scroll-track" id="hero-scroll-track">
 <section class="hero" aria-label="Contest introduction">
 <div class="hero-keyboard-background" aria-hidden="true"><img id="hero-keyboard-poster" src="assets/keyboard/keaybord000.jpg" alt="" decoding="async" fetchpriority="low"><canvas id="hero-keyboard-canvas" hidden></canvas></div>
 <div class="hero-grid">
@@ -174,6 +182,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <div class="slide-controls" aria-label="Hero slide controls"><button aria-label="Slide 1" aria-current="true" data-slide="0">01</button><button aria-label="Slide 2" aria-current="false" data-slide="1">02</button><button aria-label="Slide 3" aria-current="false" data-slide="2">03</button><span class="count" id="slide-count">01 / 03</span></div>
 <div class="strip"><div class="stat"><strong>1 vs 1</strong><small>Contest format</small></div><div class="stat"><strong>4 tiers</strong><small>Skill progression</small></div><div class="stat"><strong>3 steps</strong><small>Easy registration</small></div></div>
 </section>
+</div>
 <section class="section" id="ranks"><div class="section-head"><div><span class="tag">Your skill journey</span><h2>Find your rank.</h2></div><p>Everyone starts somewhere. These motivational tiers reflect self-reported typing speed, not official contest standings.</p></div>
 <div class="rank-tabs" aria-label="Motivational skill tiers"><button class="rank" data-rank="0" aria-pressed="true"><img class="rank-badge" src="assets/ranks/bronze.png" width="256" height="256" alt="" loading="lazy" decoding="async"><strong>Bronze</strong><span>1–29 WPM</span></button><button class="rank" data-rank="1" aria-pressed="false"><img class="rank-badge" src="assets/ranks/silver.png" width="256" height="256" alt="" loading="lazy" decoding="async"><strong>Silver</strong><span>30–44 WPM</span></button><button class="rank" data-rank="2" aria-pressed="false"><img class="rank-badge" src="assets/ranks/gold.png" width="256" height="256" alt="" loading="lazy" decoding="async"><strong>Gold</strong><span>45–59 WPM</span></button><button class="rank" data-rank="3" aria-pressed="false"><img class="rank-badge" src="assets/ranks/elite.png" width="256" height="256" alt="" loading="lazy" decoding="async"><strong>Elite</strong><span>60+ WPM</span></button></div>
 <div class="rank-detail" id="rank-detail" aria-live="polite"><strong>Bronze:</strong> Build your foundation. Focus on accuracy and a steady rhythm.</div></section>
@@ -238,27 +247,29 @@ getConfig();
 (() => {
 'use strict';
 const poster=document.getElementById('hero-keyboard-poster'),canvas=document.getElementById('hero-keyboard-canvas');
-const hero=poster.closest('.hero'),header=document.querySelector('.header');
-const ctx=canvas.getContext('2d',{alpha:false});if(!ctx||!hero)return;
+const hero=poster.closest('.hero'),track=document.getElementById('hero-scroll-track'),header=document.querySelector('.header'),cta=document.querySelector('.sticky-cta');
+const ctx=canvas.getContext('2d',{alpha:false});if(!ctx||!hero||!track)return;
 const last=119,src=i=>'assets/keyboard/keaybord'+String(i).padStart(3,'0')+'.jpg';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const constrained=Boolean(navigator.connection?.saveData||/^(slow-2g|2g)$/.test(navigator.connection?.effectiveType||''));
-const cache=new Map(),pending=new Map(),failed=new Set();const limit=8,parallel=constrained?1:3;
-let target=0,shown=-1,direction=1,scheduled=false,enabled=false,visible=false;
+const cache=new Map(),pending=new Map(),failed=new Set();const limit=10,parallel=constrained?1:3;
+let target=0,shown=-1,direction=1,scheduled=false,enabled=false,visible=false,pinTop=80,travel=1200;
 const frameAt=p=>Math.min(last,Math.max(0,Math.round(p*last)));
-function remember(i,img){cache.delete(i);cache.set(i,img);while(cache.size>limit){const k=[...cache.keys()].find(k=>k!==target&&k!==shown);if(k===undefined)break;cache.delete(k)}}
+function remember(i,img){cache.delete(i);cache.set(i,img);while(cache.size>limit){const k=[...cache.keys()].find(k=>k!==target&&k!==shown&&k!==0&&k!==last);if(k===undefined)break;cache.delete(k)}}
 function paint(i){const img=cache.get(i);if(!img||!img.naturalWidth||!enabled)return;if(shown===i&&!canvas.hidden)return;const max=innerWidth<=820?1280:1920,scale=Math.min(1,max/img.naturalWidth);const w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale));if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;ctx.drawImage(img,0,0,w,h);shown=i;canvas.hidden=false;remember(i,img)}
 function draw(){if(cache.has(target)){paint(target);return}let best=null,dist=Infinity;for(const i of cache.keys()){const d=Math.abs(i-target);if(d<dist){best=i;dist=d}}if(best!==null&&(shown<0||dist<Math.abs(shown-target)))paint(best)}
 function load(i,urgent){if(!enabled||i<0||i>last||cache.has(i)||pending.has(i)||failed.has(i)||pending.size>=parallel)return;const img=new Image();img.decoding='async';if('fetchPriority' in img)img.fetchPriority=urgent?'auto':'low';pending.set(i,img);img.onload=()=>{pending.delete(i);remember(i,img);if(enabled&&visible){draw();pump()}};img.onerror=()=>{pending.delete(i);failed.add(i);if(enabled)pump()};img.src=src(i)}
-function pump(){if(!enabled||!visible)return;load(target,true);for(const offset of (constrained?[]:[direction,-direction,direction*2,-direction*2])){if(pending.size>=parallel)break;load(target+offset,false)}}
-function update(){scheduled=false;if(!enabled)return;const bounds=hero.getBoundingClientRect(),top=header?header.getBoundingClientRect().bottom:0;visible=bounds.bottom>top&&bounds.top<innerHeight;if(!visible)return;const p=Math.min(1,Math.max(0,(top-bounds.top)/Math.max(1,bounds.height)));const next=frameAt(p);const desired=constrained&&next!==last?Math.min(last,Math.round(next/6)*6):next;if(desired!==target){direction=desired>target?1:-1;target=desired}draw();pump()}
+function pump(){if(!enabled||!visible)return;load(target,true);if(!cache.has(last)&&!pending.has(last)&&!failed.has(last)&&pending.size<parallel)load(last,false);for(const offset of (constrained?[]:[direction,-direction,direction*2,-direction*2])){if(pending.size>=parallel)break;load(target+offset,false)}}
+function measure(){if(!enabled)return;const head=header?header.getBoundingClientRect().height:0;const bottom=cta&&getComputedStyle(cta).display!=='none'?cta.getBoundingClientRect().height:0;const viewport=Math.max(180,innerHeight-head-bottom);track.style.setProperty('--hero-viewport',viewport+'px');const height=hero.getBoundingClientRect().height;pinTop=Math.min(head,innerHeight-bottom-height);travel=Math.max(1000,Math.min(1800,Math.round(viewport*1.8)));track.style.setProperty('--hero-pin-top',pinTop+'px');track.style.setProperty('--hero-travel',travel+'px')}
+function update(){scheduled=false;if(!enabled)return;const bounds=track.getBoundingClientRect(),heroBounds=hero.getBoundingClientRect();visible=heroBounds.bottom>0&&heroBounds.top<innerHeight;if(!visible)return;const p=Math.min(1,Math.max(0,(pinTop-bounds.top)/Math.max(1,travel*.90)));const next=frameAt(p);const desired=constrained&&next!==last?Math.min(last,Math.round(next/6)*6):next;if(desired!==target){direction=desired>target?1:-1;target=desired}draw();pump()}
 function schedule(){if(enabled&&!scheduled){scheduled=true;requestAnimationFrame(update)}}
-function configure(){enabled=!reduced.matches;if(!enabled){canvas.hidden=true;shown=-1;return}if(poster.complete&&poster.naturalWidth)remember(0,poster);schedule()}
+function configure(){enabled=!reduced.matches;track.classList.toggle('is-pinned',enabled);if(!enabled){canvas.hidden=true;shown=-1;visible=false;return}measure();if(poster.complete&&poster.naturalWidth)remember(0,poster);schedule()}
 poster.addEventListener('load',()=>{if(poster.naturalWidth){remember(0,poster);schedule()}});
-addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>{shown=-1;schedule()},{passive:true});
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>{shown=-1;measure();schedule()},{passive:true});
 if(reduced.addEventListener)reduced.addEventListener('change',configure);else reduced.addListener(configure);
-if(document.fonts?.ready)document.fonts.ready.then(schedule);
-document.querySelectorAll('[data-slide]').forEach(b=>b.addEventListener('click',schedule));
+if(document.fonts?.ready)document.fonts.ready.then(()=>{measure();schedule()});
+if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(()=>{measure();schedule()});observer.observe(hero);if(header)observer.observe(header);if(cta)observer.observe(cta)}
+document.querySelectorAll('[data-slide]').forEach(b=>b.addEventListener('click',()=>{measure();schedule()}));
 configure();
 })();
 </script></body></html>
