@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101825">
+<title>1v1 Typing Challenge | Skillence Academy</title>
+<style>
+:root{color-scheme:dark;--bg:#101825;--panel:#172233;--line:#304056;--text:#f3f6fb;--muted:#a9b8cc;--accent:#b7f75b;--ink:#18230d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,a{font:inherit}a{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.shell{max-width:1160px;margin:auto;padding:26px 28px 36px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:24px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.03em}.brandmark{background:var(--accent);color:var(--ink);width:38px;height:38px;display:grid;place-items:center;border-radius:10px;font-size:20px;font-weight:900}.top small{font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;text-align:right}.layout{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;min-height:620px;padding:48px 0}.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--accent);font-weight:750;letter-spacing:.15em;text-transform:uppercase}.eyebrow:before{content:"";width:8px;height:8px;background:var(--accent);border-radius:50%}h1{font-size:clamp(45px,7vw,88px);letter-spacing:-.075em;line-height:.99;margin:20px 0 24px}h1 span{color:var(--accent)}.intro{color:var(--muted);max-width:420px;font-size:18px}.keys{display:flex;gap:8px;margin:35px 0 25px;align-items:center}.key{height:58px;min-width:58px;border:1px solid #43536b;border-bottom:5px solid #344359;border-radius:10px;display:grid;place-items:center;font-size:23px;font-weight:750;background:#1d2a3c}.key.hot{color:var(--accent);border-color:#759e43;background:#24352a}.versus{color:var(--muted);font-size:12px;font-weight:800;margin:0 3px}.metrics{display:flex;gap:30px;border-top:1px solid var(--line);padding-top:22px;max-width:430px}.metrics strong{display:block;font-size:19px}.metrics span{color:var(--muted);font-size:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:0 16px 50px #0003;min-width:0}.panel h2{font-size:27px;letter-spacing:-.04em;margin:12px 0 4px}.panel p{color:var(--muted);margin:0 0 22px;font-size:14px}.steps{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--muted)}.steps span{display:flex;align-items:center;gap:6px}.steps b{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line)}.steps .active{color:var(--text);font-weight:700}.steps .active b,.steps .done b{background:var(--accent);border-color:var(--accent);color:var(--ink)}.steps i{flex:1;height:1px;background:var(--line)}.fields{display:grid;gap:15px}.field{display:grid;gap:6px;min-width:0}label{font-size:13px;font-weight:650}label small{font-weight:400;color:var(--muted)}input{width:100%;background:#101a29;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 13px;min-height:48px}input::placeholder{color:#8495ab}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;gap:10px;margin-top:23px}button{cursor:pointer;border:0;border-radius:11px;padding:13px 16px;font-weight:750;min-height:48px}button:disabled{opacity:.65;cursor:wait}.primary{background:var(--accent);color:var(--ink);flex:1}.primary:hover{background:#c8ff88}.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}.speed-label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.speed-label a{font-size:13px;font-weight:650;text-underline-offset:3px}.hint{color:var(--muted);font-size:12px}.speed-wrap{position:relative}.speed-wrap input{padding-right:66px}.unit{position:absolute;right:14px;top:13px;color:var(--muted);font-size:13px;pointer-events:none}.review{background:#101a29;border:1px solid var(--line);padding:14px;border-radius:12px;margin-top:18px;overflow-wrap:anywhere}.review span{display:block;color:var(--muted);font-size:12px}.review strong{font-size:15px}.notice{font-size:13px;color:#f3d69f;margin:14px 0 0;overflow-wrap:anywhere}.footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}[hidden]{display:none!important}
+@media(max-width:800px){.layout{grid-template-columns:1fr;gap:30px;min-height:0;padding:34px 0}.intro{font-size:16px}.keys{margin:22px 0}.key{min-width:48px;height:48px}.metrics{padding-top:16px}.shell{padding:18px 18px 26px}.panel{padding:24px}.top{padding-bottom:18px}}@media(max-width:380px){.two{grid-template-columns:1fr}.panel{padding:18px}.steps{gap:6px}.metrics{gap:16px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand"><span class="brandmark" aria-hidden="true">S</span><span>Skillence Academy</span></div><small>Student registration</small></header>
+<main class="layout">
+<section aria-labelledby="hero"><div class="eyebrow">The typing arena</div><h1 id="hero">Ready to<br>type. <span>Ready<br>to win.</span></h1><p class="intro">Put your speed to the test in the 1v1 Typing Challenge. Register your details and enter your current typing speed to apply.</p><div class="keys" aria-hidden="true"><span class="key">W</span><span class="key">P</span><span class="key">M</span><span class="versus">VS</span><span class="key hot">1</span><span class="key hot">1</span></div><div class="metrics"><div><strong>1v1</strong><span>Challenge format</span></div><div><strong>WPM</strong><span>Typing speed</span></div><div><strong>02</strong><span>Registration steps</span></div></div></section>
+<section class="panel" aria-labelledby="form-title">
+<div class="steps" aria-label="Registration progress"><span id="indicator1" class="active" aria-current="step"><b>1</b> Personal details</span><i></i><span id="indicator2"><b>2</b> Typing speed</span></div>
+<form id="registration" autocomplete="on">
+<div id="step1"><h2 id="form-title" tabindex="-1">Register for the challenge</h2><p>Tell us a little about yourself to get started.</p>
+<div class="fields">
+<div class="field"><label for="name">Full name *</label><input id="name" name="fullName" autocomplete="name" placeholder="Enter your full name" required maxlength="100"></div>
+<div class="field"><label for="phone">Mobile / WhatsApp number *</label><input id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" title="Enter a 10-digit mobile number without country code" placeholder="10-digit mobile number" required></div>
+<div class="field"><label for="school">School / College / Institute *</label><input id="school" name="institute" autocomplete="organization" placeholder="Name of your institution" maxlength="150" required></div>
+<div class="two"><div class="field"><label for="className">Class / Course <small>(optional)</small></label><input id="className" name="classOrCourse" placeholder="e.g. Class 12" maxlength="80"></div><div class="field"><label for="city">City *</label><input id="city" name="city" autocomplete="address-level2" placeholder="Your city" maxlength="80" required></div></div>
+</div><div class="actions"><button class="primary" id="next" type="button">Continue to typing speed &rarr;</button></div>
+</div>
+<div id="step2" hidden><h2 id="speed-title" tabindex="-1">What's your typing speed?</h2><p>Enter your current speed in words per minute (WPM).</p>
+<div class="fields"><div class="field"><div class="speed-label"><label for="wpm">Typing speed *</label><a id="speedLink" href="#" target="_blank" rel="noopener noreferrer">Know Your Speed &#8599;</a></div><div class="speed-wrap"><input id="wpm" name="typingSpeedWpm" type="number" inputmode="numeric" min="1" max="300" step="1" placeholder="e.g. 40" required disabled><span class="unit">WPM</span></div><span class="hint">Not sure? Use the speed test link, then return here and enter your result.</span><div class="notice" id="linkNotice" role="status" hidden>The speed test link will be available soon.</div></div></div>
+<div class="review"><span>Registering as</span><strong id="reviewName"></strong></div>
+<div class="actions"><button class="secondary" id="back" type="button">&larr; Back</button><button class="primary" id="submit" type="submit">Submit application &rarr;</button></div>
+<div class="notice" id="status" role="status" aria-live="polite" hidden></div>
+</div>
+</form></section>
+</main><footer class="footer"><span>Skillence Academy &middot; 1v1 Typing Challenge</span><span>Speed. Accuracy. Focus.</span></footer></div>
+<script>
+'use strict';
+// Set this to your private, HTTPS registration API when it is ready.
+// The API must validate inputs, protect student records, and return success only after saving.
+const REGISTRATION_ENDPOINT = '';
+const form = document.getElementById('registration');
+const step1 = document.getElementById('step1'), step2 = document.getElementById('step2');
+const indicator1 = document.getElementById('indicator1'), indicator2 = document.getElementById('indicator2');
+const wpm = document.getElementById('wpm'), next = document.getElementById('next'), back = document.getElementById('back');
+const status = document.getElementById('status'), submit = document.getElementById('submit');
+let currentStep = 1;
+function showStep(n) {
+  currentStep = n;
+  step1.hidden = n !== 1; step2.hidden = n !== 2;
+  step1.querySelectorAll('input').forEach(input => input.disabled = n !== 1);
+  wpm.disabled = n !== 2;
+  indicator1.className = n === 1 ? 'active' : 'done';
+  indicator2.className = n === 2 ? 'active' : '';
+  indicator1.removeAttribute('aria-current'); indicator2.removeAttribute('aria-current');
+  (n === 1 ? indicator1 : indicator2).setAttribute('aria-current','step');
+  if(n === 2) document.getElementById('reviewName').textContent = document.getElementById('name').value.trim();
+  document.getElementById(n === 1 ? 'form-title' : 'speed-title').focus();
+}
+function validateDetails() {
+  for (const field of step1.querySelectorAll('input')) {
+    field.value = field.value.trim();
+    if (!field.reportValidity()) return false;
+  }
+  return true;
+}
+next.addEventListener('click', () => { if(validateDetails()) showStep(2); });
+back.addEventListener('click', () => {status.hidden = true;showStep(1);});
+form.addEventListener('keydown', e => {if(e.key === 'Enter' && e.target.tagName === 'INPUT' && currentStep === 1){e.preventDefault();next.click();}});
+document.getElementById('speedLink').addEventListener('click', e => {
+  if (e.currentTarget.getAttribute('href') === '#') {
+    e.preventDefault();document.getElementById('linkNotice').hidden = false;
+  }
+});
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if(currentStep === 1){next.click();return;}
+  if(!wpm.reportValidity())return;
+  status.hidden = false;
+  if(!REGISTRATION_ENDPOINT){
+    status.textContent = 'Your details are ready. Registration is not yet open because the submission service has not been connected. No details have been saved.';
+    return;
+  }
+  const payload = {};
+  form.querySelectorAll('input[name]').forEach(input => {payload[input.name] = input === wpm ? Number(input.value) : input.value.trim();});
+  submit.disabled = true;back.disabled = true;status.textContent = 'Submitting your application...';
+  try{
+    const response = await fetch(REGISTRATION_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    if(!response.ok)throw new Error('Submission failed');
+    const result = await response.json();
+    if(result.success !== true)throw new Error('Application not saved');
+    status.textContent = 'Application submitted successfully!';
+    submit.textContent = 'Application submitted';
+    form.querySelectorAll('input').forEach(input => {input.value = '';input.disabled = true;});
+    document.getElementById('reviewName').textContent = 'Registration complete';
+  }catch(error){status.textContent = 'Unable to submit. Please try again.';submit.disabled = false;back.disabled = false;}
+});
+</script>
+</body>
+</html>
